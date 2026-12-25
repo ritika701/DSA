@@ -501,8 +501,9 @@ public class Rec_Backtracking {
             print(arr);
             return;
         }
-        //write your code here
+
         String word = words[vidx];
+        
         for(int i = 0; i < arr.length; i++){
             for(int j = 0; j < arr[i].length; j++){
                 if(arr[i][j] == '-' || arr[i][j] == word.charAt(0)){
@@ -538,7 +539,7 @@ public class Rec_Backtracking {
         }
     }
     
-    static boolean[] placeWordHori(char[][] arr, int i, int j, String word){
+    static boolean[] placeWordHori(char[][] arr, int i, int j, String word){ //return a boolean array. Hamne character place kiya (true) ya phele se pada tha (false). Unplace karenge toh phele se place kiye words nahi uda sakte. 
         boolean[] res = new boolean[word.length()];
         
         for(int k = 0; k < word.length(); k++){
@@ -592,13 +593,12 @@ public class Rec_Backtracking {
         return true;
     }
 
-
     public static void print(char[][] arr) {
         for (int i = 0 ; i < arr.length; i++) {
-        for (int j = 0 ; j < arr.length; j++) {
-            System.out.print(arr[i][j]);
-        }
-        System.out.println();
+            for (int j = 0 ; j < arr.length; j++) {
+                System.out.print(arr[i][j]);
+            }
+            System.out.println();
         }
     }
 
@@ -841,7 +841,7 @@ public class Rec_Backtracking {
     /////////////Remove Invalid Parenthesis
     public static void removeInvalidParenthesis(String str, int minRemoval, HashSet<String> ans) {
 		//write your code here
-		if(IsValid(str)){
+		if(IsValid(str)){ //shouldnt we put this inside if(minRemoval == 0){}?, as the exp will be valid when minRemoval == 0. Why to call IsValid fun after every removal ?
 		    if(!ans.contains(str)){
 		        System.out.println(str);
 		        ans.add(str);
@@ -913,14 +913,7 @@ public class Rec_Backtracking {
 		}
 	}
 
-
-
-
-
     //------------------------------------------13 Nov, 2022------------------------------------------------------------------------------
-
-
-
 
 
     public static void main(String[] args){
@@ -950,7 +943,7 @@ public class Rec_Backtracking {
         // };
         // solveSudoku(arr, 0, 0);
 
-        // System.out.println(josephusProblem(4, 2));
+        // System.out.println(josephusProblem(6, 4));
 
         // char[][] arr1 = new char[10][10];
         // String[] strs = {"+-++++++++", "+-++++++++", "+-++++++++", "+-----++++", "+-+++-++++", "+-+++-++++", "+++++-++++", "++------++", "+++++-++++", "+++++-++++"};
@@ -960,6 +953,7 @@ public class Rec_Backtracking {
         // }
         // String[] words = {"LONDON", "DELHI", "ICELAND", "ANKARA"};
         // print(arr1);
+        // System.out.println();
         // crosswordPuzzle(arr1, words, 0);
 
         // cryptarithmetic("team", "pep", "toppr");
@@ -992,6 +986,5 @@ public class Rec_Backtracking {
         // dict.add("in");
         // dict.add("pepcoding");
 		// wordBreak("ilikepeppereatingmangoinpepcoding", "", dict);
-
     }
 }
